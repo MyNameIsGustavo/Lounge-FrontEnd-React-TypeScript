@@ -1,46 +1,72 @@
-# Getting Started with Create React App
+# Lounge - Frontend (React + TypeScript)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Frontend em **React e TypeScript** do projeto **Lounge**, um sistema de controle para microempreendimentos. A aplicação conversa com a API do repositório [Lounge-API-MySQL-TypeScript](https://github.com/MyNameIsGustavo/Lounge-API-MySQL-TypeScript).
 
-## Available Scripts
+Para quem ainda não conhece: o Lounge atende dois perfis, administradores e clientes. Este frontend traz a tela inicial de login, os formulários de registro de administrador e de cliente e a página inicial do administrador.
 
-In the project directory, you can run:
+## Funcionalidades
 
-### `npm start`
+- **Tela inicial de login** (\`/\`).
+- **Registro de administrador** (\`/RegistroAdmin\`), que envia os dados para \`POST /api/admin\` da API.
+- **Registro de cliente** (\`/RegistroCliente\`).
+- **Página inicial do administrador** (\`/HomeAdmin\`).
+- Hook \`useFetch\` para buscar dados de uma URL.
+- Interface construída com componentes do Material UI.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Tecnologias
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+- React 18 e TypeScript
+- Create React App (\`react-scripts\`)
+- React Router DOM 6
+- Material UI (MUI) e Emotion
+- Axios
+- Testing Library e Jest
 
-### `npm test`
+## Estrutura do projeto
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+\`\`\`text
+.
+├── public/                      # Arquivos estáticos
+├── src/
+│   ├── hooks/useFetch.ts        # Hook de busca de dados
+│   ├── paginas/
+│   │   ├── admin/
+│   │   │   ├── home/            # Página inicial do administrador
+│   │   │   └── registro/        # Registro de administrador
+│   │   ├── cliente/             # Registro de cliente
+│   │   └── paginaInicial-login.tsx
+│   ├── servicos/admin/          # Chamadas à API de administrador
+│   ├── tipos/tipo-admin/        # Tipos do administrador
+│   ├── App.tsx                  # Rotas
+│   └── index.tsx
+├── package.json
+└── tsconfig.json
+\`\`\`
 
-### `npm run build`
+## Como executar
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Pré-requisitos
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- Node.js 18 ou superior e npm
+- A API [Lounge-API-MySQL-TypeScript](https://github.com/MyNameIsGustavo/Lounge-API-MySQL-TypeScript) em execução (o serviço de administrador aponta para \`http://localhost:8000\`)
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Passos
 
-### `npm run eject`
+\`\`\`bash
+git clone https://github.com/MyNameIsGustavo/Lounge-FrontEnd-React-TypeScript.git
+cd Lounge-FrontEnd-React-TypeScript
+npm install
+npm start
+\`\`\`
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+A aplicação abre em http://localhost:3000.
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+| Script | Descrição |
+| :--- | :--- |
+| \`npm start\` | Inicia o servidor de desenvolvimento |
+| \`npm run build\` | Gera a versão de produção |
+| \`npm test\` | Executa os testes |
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## Autor
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+Gustavo Rocha.
